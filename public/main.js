@@ -58,8 +58,17 @@ function createNewTask() {
 
   saveToLocalStorage();
 }
-
-// Event listeners
+ function deleteTask(){
+  const deleteButtons = document.querySelectorAll('.bt-delete');
+  deleteButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      e.target.closest('li').remove();
+      saveToLocalStorage();
+    });
+  });
+ }
+ 
+//Event listeners
 addButton.addEventListener('click', () => {
   createNewTask();
   document.body.style.backgroundImage =
